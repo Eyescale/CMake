@@ -44,6 +44,7 @@
 
 include(CommonCheckTargets)
 include(InstallFiles)
+include(GNUInstallDirs)
 
 set(COMMON_LIBRARY_TYPE SHARED CACHE STRING
   "Library type {any combination of SHARED, STATIC}")
@@ -142,14 +143,14 @@ function(common_library Name)
         install(TARGETS ${LibName}
           ARCHIVE DESTINATION lib COMPONENT dev
           RUNTIME DESTINATION bin COMPONENT lib
-          LIBRARY DESTINATION lib${LIB_SUFFIX} COMPONENT lib
+          LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT lib
           INCLUDES DESTINATION include)
       else()
         install(TARGETS ${LibName}
           EXPORT ${PROJECT_NAME}Targets
           ARCHIVE DESTINATION lib COMPONENT dev
           RUNTIME DESTINATION bin COMPONENT lib
-          LIBRARY DESTINATION lib${LIB_SUFFIX} COMPONENT lib
+          LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT lib
           INCLUDES DESTINATION include)
       endif()
     endif()
